@@ -1,3 +1,4 @@
+import GoogleReviews from "./components/GoogleReviews";
 
 import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 
@@ -641,6 +642,8 @@ if (loading) {
   </motion.div>
 
 </section>
+
+<GoogleReviews />
 
 {/* BEFORE AFTER */}
 <section className="py-36 px-6 bg-black">
