@@ -2,10 +2,7 @@ import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 import { HiX, HiMenuAlt3 } from "react-icons/hi";
 import { useState, useEffect, useRef } from "react";
 
-// Only keeping your logo import; all photos below use online MEP engineering URLs
-import logo from "./assets/projects/logo.png";
-
-// Lightweight Vite 8-safe animation wrapper (replaces framer-motion)
+// Lightweight Vite 8-safe animation wrapper
 function FadeIn({ children, className = "", delay = 0 }) {
   const [visible, setVisible] = useState(false);
   const ref = useRef(null);
@@ -175,12 +172,10 @@ function App() {
     return (
       <div className="h-screen bg-black flex items-center justify-center">
         <div className="text-center flex flex-col items-center px-6 animate-pulse">
-          <img
-            src={logo}
-            alt="KKS Projects"
-            className="h-12 object-contain"
-          />
-          <p className="text-gray-400 mt-6 uppercase tracking-[6px] text-xs md:text-sm">
+          <div className="text-3xl md:text-4xl font-bold tracking-[6px] text-white uppercase">
+            KKS PROJECTS
+          </div>
+          <p className="text-gray-400 mt-4 uppercase tracking-[5px] text-xs md:text-sm">
             Electrical • Plumbing • HVAC Execution
           </p>
         </div>
@@ -191,13 +186,16 @@ function App() {
   return (
     <div className="bg-[#0f0f0f] text-white overflow-hidden">
       {/* NAVBAR */}
-      <nav className="fixed top-0 left-0 w-full z-50 bg-black/50 backdrop-blur-2xl border-b border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.5)]">
+      <nav className="fixed top-0 left-0 w-full z-50 bg-black/60 backdrop-blur-2xl border-b border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.5)]">
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <img
-            src={logo}
-            alt="KKS Projects"
-            className="h-16 w-auto object-contain"
-          />
+          <a href="#home" className="flex flex-col">
+            <span className="text-xl md:text-2xl font-bold tracking-[4px] text-white uppercase">
+              KKS PROJECTS
+            </span>
+            <span className="text-[10px] tracking-[3px] text-gray-400 uppercase">
+              MEP Engineering & Contracting
+            </span>
+          </a>
 
           <div className="hidden md:flex gap-10 text-sm uppercase tracking-wider">
             <a href="#home" className="hover:text-gray-300 transition">Home</a>
@@ -763,11 +761,14 @@ function App() {
       <footer className="py-16 px-6 border-t border-white/10">
         <FadeIn className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-10">
           <div>
-            <img
-              src={logo}
-              alt="KKS Projects"
-              className="h-14 object-contain mb-4"
-            />
+            <div className="mb-4">
+              <div className="text-2xl font-bold tracking-[4px] text-white uppercase">
+                KKS PROJECTS
+              </div>
+              <div className="text-xs tracking-[3px] text-gray-400 uppercase mt-1">
+                Electrical • Plumbing • HVAC
+              </div>
+            </div>
 
             <p className="text-gray-500 max-w-md leading-7">
               Electrical, Plumbing, and HVAC contractors delivering safe,
