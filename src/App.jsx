@@ -1,10 +1,41 @@
 import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 import { HiX, HiMenuAlt3 } from "react-icons/hi";
-import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 // Only keeping your logo import; all photos below use online MEP engineering URLs
 import logo from "./assets/projects/logo.png";
+
+// Lightweight Vite 8-safe animation wrapper (replaces framer-motion)
+function FadeIn({ children, className = "", delay = 0 }) {
+  const [visible, setVisible] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-all duration-700 ease-out ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
 
 // Online MEP placeholder images (swap with local imports when your site photos are ready)
 const MEP_IMAGES = {
@@ -135,7 +166,7 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 1800);
+    }, 1500);
 
     return () => clearTimeout(timer);
   }, []);
@@ -143,11 +174,7 @@ function App() {
   if (loading) {
     return (
       <div className="h-screen bg-black flex items-center justify-center">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="text-center flex flex-col items-center px-6"
-        >
+        <div className="text-center flex flex-col items-center px-6 animate-pulse">
           <img
             src={logo}
             alt="KKS Projects"
@@ -156,7 +183,7 @@ function App() {
           <p className="text-gray-400 mt-6 uppercase tracking-[6px] text-xs md:text-sm">
             Electrical • Plumbing • HVAC Execution
           </p>
-        </motion.div>
+        </div>
       </div>
     );
   }
@@ -191,12 +218,7 @@ function App() {
 
       {/* MOBILE MENU */}
       {menuOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black z-[99] flex flex-col items-center justify-center gap-10 text-2xl uppercase tracking-[5px]"
-        >
+        <div className="fixed inset-0 bg-black z-[99] flex flex-col items-center justify-center gap-10 text-2xl uppercase tracking-[5px]">
           <button
             onClick={() => setMenuOpen(false)}
             className="absolute top-8 right-8 text-5xl"
@@ -209,7 +231,7 @@ function App() {
           <a href="#projects" onClick={() => setMenuOpen(false)}>Case Studies</a>
           <a href="#track-record" onClick={() => setMenuOpen(false)}>22-Site Record</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-        </motion.div>
+        </div>
       )}
 
       {/* HERO SECTION */}
@@ -225,12 +247,7 @@ function App() {
 
         <div className="absolute inset-0 bg-black/80"></div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 80 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="relative z-10 text-center px-6"
-        >
+        <FadeIn className="relative z-10 text-center px-6">
           <p className="uppercase tracking-[6px] text-xs md:text-sm mb-6 text-gray-300">
             Electrical • Plumbing • HVAC Execution
           </p>
@@ -254,7 +271,7 @@ function App() {
               Submit BOQ / Inquiry
             </a>
           </div>
-        </motion.div>
+        </FadeIn>
       </section>
 
       {/* TRUST STRIP */}
@@ -273,13 +290,7 @@ function App() {
 
       {/* CORE MEP SERVICES (ELECTRICAL, PLUMBING, HVAC) */}
       <section id="services" className="py-32 px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="max-w-7xl mx-auto"
-        >
+        <FadeIn className="max-w-7xl mx-auto">
           <p className="uppercase tracking-[5px] text-gray-500 mb-4">
             Core Engineering Disciplines
           </p>
@@ -356,18 +367,12 @@ function App() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </FadeIn>
       </section>
 
       {/* FLAGSHIP CASE STUDIES */}
       <section id="projects" className="py-32 px-6 bg-[#111111]">
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="max-w-7xl mx-auto"
-        >
+        <FadeIn className="max-w-7xl mx-auto">
           <div className="flex justify-between items-end mb-16 flex-wrap gap-6">
             <div>
               <p className="uppercase tracking-[5px] text-gray-500 mb-4">
@@ -386,13 +391,10 @@ function App() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {FLAGSHIP_PROJECTS.map((project) => (
-              <motion.div
+            {FLAGSHIP_PROJECTS.map((project, idx) => (
+              <FadeIn
                 key={project.id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                viewport={{ once: true }}
+                delay={idx * 80}
                 className="group bg-white/[0.02] border border-white/10 rounded-[30px] overflow-hidden flex flex-col justify-between hover:border-white/25 transition duration-500"
               >
                 <div className="relative h-72 overflow-hidden">
@@ -441,21 +443,15 @@ function App() {
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </FadeIn>
             ))}
           </div>
-        </motion.div>
+        </FadeIn>
       </section>
 
       {/* COMPLETE 22-SITE MUMBAI TRACK RECORD */}
       <section id="track-record" className="py-32 px-6 bg-black border-t border-white/10">
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="max-w-7xl mx-auto"
-        >
+        <FadeIn className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <p className="uppercase tracking-[5px] text-gray-500 mb-4">
@@ -529,18 +525,12 @@ function App() {
               </tbody>
             </table>
           </div>
-        </motion.div>
+        </FadeIn>
       </section>
 
       {/* STATS */}
       <section className="py-28 px-6 border-t border-white/10">
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-10"
-        >
+        <FadeIn className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-10">
           <div>
             <h2 className="text-5xl md:text-6xl font-bold mb-4">22+</h2>
             <p className="text-gray-400 uppercase tracking-[3px] text-xs md:text-sm">
@@ -568,18 +558,12 @@ function App() {
               Site & PMC Coordination
             </p>
           </div>
-        </motion.div>
+        </FadeIn>
       </section>
 
       {/* MEP GALLERY */}
       <section className="py-32 px-6 bg-[#111111]">
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="max-w-7xl mx-auto"
-        >
+        <FadeIn className="max-w-7xl mx-auto">
           <p className="uppercase tracking-[5px] text-gray-500 mb-4">
             MEP Systems Showcase
           </p>
@@ -649,18 +633,12 @@ function App() {
               </span>
             </div>
           </div>
-        </motion.div>
+        </FadeIn>
       </section>
 
       {/* SYSTEM UPGRADES & RETROFITS */}
       <section className="py-32 px-6 bg-black">
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="max-w-7xl mx-auto"
-        >
+        <FadeIn className="max-w-7xl mx-auto">
           <p className="uppercase tracking-[5px] text-gray-500 mb-4">
             System Upgrades & Retrofits
           </p>
@@ -692,18 +670,12 @@ function App() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </FadeIn>
       </section>
 
       {/* CONTACT */}
       <section id="contact" className="py-32 px-6 bg-[#111111]">
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="max-w-4xl mx-auto text-center"
-        >
+        <FadeIn className="max-w-4xl mx-auto text-center">
           <p className="uppercase tracking-[5px] text-gray-500 mb-5">
             Project Inquiries & BOQ Requests
           </p>
@@ -784,18 +756,12 @@ function App() {
               Submit MEP Inquiry
             </button>
           </form>
-        </motion.div>
+        </FadeIn>
       </section>
 
       {/* FOOTER */}
       <footer className="py-16 px-6 border-t border-white/10">
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-10"
-        >
+        <FadeIn className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-10">
           <div>
             <img
               src={logo}
@@ -834,7 +800,7 @@ function App() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </FadeIn>
 
         <div className="border-t border-white/10 mt-16 pt-8 text-gray-500 text-sm text-center">
           © 2026 KKS Projects. All rights reserved.
@@ -843,10 +809,8 @@ function App() {
 
       {/* IMAGE MODAL */}
       {selectedImage && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+        <div
+          onClick={() => setSelectedImage(null)}
           className="fixed inset-0 bg-black/95 z-[999] flex items-center justify-center p-6"
         >
           <button
@@ -861,7 +825,7 @@ function App() {
             alt="Project Preview"
             className="max-w-full max-h-full rounded-[20px]"
           />
-        </motion.div>
+        </div>
       )}
 
       {/* FLOATING SOCIAL / WHATSAPP */}
@@ -886,4 +850,4 @@ function App() {
   );
 }
 
-export default App;g
+export default App;
