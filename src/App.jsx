@@ -1,4 +1,3 @@
-import GoogleReviews from "./components/GoogleReviews";
 import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 import { HiX, HiMenuAlt3 } from "react-icons/hi";
 import { motion } from "framer-motion";
@@ -572,68 +571,6 @@ function App() {
         </motion.div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="py-32 px-6 bg-black">
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="max-w-7xl mx-auto"
-        >
-          <p className="uppercase tracking-[5px] text-gray-500 mb-4">
-            Engineering Feedback
-          </p>
-
-          <h2 className="text-4xl md:text-6xl font-bold mb-16">
-            Trusted By Consultants & Clients
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white/[0.03] hover:-translate-y-2 hover:bg-white/[0.06] duration-500 p-10 rounded-3xl border border-white/10">
-              <p className="text-gray-300 leading-8 mb-8">
-                “Seamless electrical panel installation, neat cable tray
-                dressing, and on-time testing & commissioning throughout our
-                facility project.”
-              </p>
-              <div>
-                <h3 className="font-bold text-lg">Mr. Sameem</h3>
-                <p className="text-gray-500 text-sm mt-1">
-                  Commercial Office Infrastructure
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white/[0.03] hover:-translate-y-2 hover:bg-white/[0.06] duration-500 p-10 rounded-3xl border border-white/10">
-              <p className="text-gray-300 leading-8 mb-8">
-                “Strong technical command over three-phase load balancing,
-                rising mains, and statutory compliance. Reliable team for
-                complex MEP scopes.”
-              </p>
-              <div>
-                <h3 className="font-bold text-lg">Mr. Vinayak Patade</h3>
-                <p className="text-gray-500 text-sm mt-1">
-                  MEP & Facility Operations
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white/[0.03] hover:-translate-y-2 hover:bg-white/[0.06] duration-500 p-10 rounded-3xl border border-white/10">
-              <p className="text-gray-300 leading-8 mb-8">
-                “Well-coordinated plumbing risers, concealed electrical wiring,
-                and zero-snag handover within committed timelines.”
-              </p>
-              <div>
-                <h3 className="font-bold text-lg">Mr. Arun Kamani</h3>
-                <p className="text-gray-500 text-sm mt-1">
-                  Residential MEP Execution
-                </p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </section>
-
       {/* MEP GALLERY */}
       <section className="py-32 px-6 bg-[#111111]">
         <motion.div
@@ -714,8 +651,6 @@ function App() {
           </div>
         </motion.div>
       </section>
-
-      <GoogleReviews />
 
       {/* SYSTEM UPGRADES & RETROFITS */}
       <section className="py-32 px-6 bg-black">
@@ -951,4 +886,4 @@ function App() {
   );
 }
 
-export default App;
+export default App;g
